@@ -1,24 +1,49 @@
 ---
 name: moclab-dev
-description: 按 MocLab 的开发流程为仓库摸底、跨 CLI 协作、技术选型、架构讨论和功能交付选择合适的上游 Skill。用户点名 MocLab 或需要在这些阶段间衔接时使用。
+description: MocLab 开发总调度入口：按当前意图在 14 个精选上游 Skill（Oil Dev、Matt Pocock、Superpowers）间路由与衔接，统一代码检索优先级（rg / CodeGraph / zvec-grep）、跨套件冲突仲裁与阶段停止点。当用户显式点名 moclab-dev，或需要在探索、设计、规划、TDD、审查与治理多个阶段间串联协作时使用。
 ---
 
-# MocLab 开发入口
+# MocLab 开发总调度入口
 
-从用户当前要得到的结果选入口。通过宿主的 Skill 调用能力加载表中对应项；若宿主只提供文件访问，读取已安装目录的 `SKILL.md`，相对路径从该目录解析。上游同时给出了脚本、模板和适用条件，执行当前任务需要的部分即可。若缺少某项，报出确切名称及其影响，按仓库已有工具先完成可做的部分。
+作为当前会话的显式总入口，本 Skill 一旦加载，后续自然语言指令均按下方路由与仲裁规则执行。通过宿主 Skill 能力加载对应子 Skill；若宿主仅支持文件读取，直接读取其已安装目录下的 `SKILL.md`（相对路径相对该子 Skill 目录解析）。缺少某项时明示名称与影响，并用仓库已有工具继续完成可做部分。
 
-| 当前意图 | 使用哪个入口 | 这一轮交付什么 |
+## 1. 意图路由表
+
+| 当前意图 | 优先入口 | 本轮交付 |
 | --- | --- | --- |
-| 读懂仓库、找调用方、看近期结构变化 | `oil-explore` | 一条可定位到源码的链路或一份结构快照。定期巡检优先对照用户指定的 Git 基线，讲清哪些文件同时增长、频繁一起改。只读请求在给出证据后结束。 |
-| 查仓外方案、技术选型、比较候选库 | `oil-research` | 能支撑本次决策的一手依据、候选代价和仍需本地验证的假设。 |
-| 实现功能、协调跨模块改动 | `oil-plan` | 按任务大小确定范围和验收条件；实质性改动交给 `oil-code-review` 核对实际 diff。单独要求审查时直接进入后者。 |
-| 确实要把一段任务交给另一 CLI | `oil-delegate` | 带上目的、允许的文件、执行模式和验收条件。读代码或评审时显式选只读，按用户指定的执行器及宿主规则派发。接回结果后在本仓核实。 |
-| 诊断原因未知的缺陷 | `oil-bug-fix` | 一个能重现问题的案例、原因和修复证据。多轮修补仍失败，或用户点名系统化调试时，由 `systematic-debugging` 接手已有案例和假设，避免重复排查。 |
-| 判断模块职责、讨论该不该拆 | `improve-codebase-architecture` | 用 `codebase-design` 解释候选，用户选中后用 `grilling` 讨论代价。领域概念或架构决策要落盘时用 `domain-modeling`。纯讨论遵守用户的读写范围。 |
-| 里程碑后整理分支、工作树、文档、测试或大文件 | `oil-govern` | 对照 Git 和项目配置给出可核查的维护项。用户只要求盘点时，到建议为止。 |
+| 读懂仓库、追调用链、做目录/大文件体检 | `oil-explore` | 可定位到源码的调用链或结构快照；只读请求出完证据即结束 |
+| 查仓外文档、技术选型、对比竞品/开源库 | `oil-research` | 一手来源对比、工程代价与仍需本地验证的假设 |
+| 需求模糊、重大设计取舍未收敛 | `grilling` | 按依赖关系逐轮追问并给推荐选项，收敛后再进入规划 |
+| 实现功能、协调跨模块改动 | `oil-plan` | 按规模分级定范围与验收；实质改动后交 `oil-code-review` 审 diff（单审代码直入后者） |
+| 把边界清晰的任务交给另一 CLI | `oil-delegate` | 带目标、允许路径、模式与验收派发；读代码/评审显式只读，回收后本仓核验 |
+| 排查原因不明的缺陷或回归 | `oil-bug-fix` | 复现用例、根因定位与源头修复；触发升级条件时转 `systematic-debugging` |
+| 判断模块边界是否退化、接口该不该拆 | `improve-codebase-architecture` | 先出候选与图，用户选定后用 `codebase-design` + `grilling` 定方案，落盘术语/ADR 用 `domain-modeling` |
+| 里程碑后清理大文件、文档、慢测与分支/worktree | `oil-govern` | 基于 Git 与项目配置输出可核查维护清单；仅盘点时停在建议 |
 
-**代码检索。** 项目已有 CodeGraph 索引且工具可用，按项目约定查符号和调用链。其余仓库用宿主搜索、`rg`、Git 和局部源码阅读。区分 import、方法调用和运行时跨语言调用；图上缺边时回到调用点和注册处核对。
+## 2. 检索路由优先级（有索引即用，无索引自动回退）
 
-**测试节奏。** 用户要求测试先行，或项目已约定 TDD 时，用 `test-driven-development` 一次验证一个行为的红灯与绿灯。完整构建和慢测沿用项目的合并门禁。准备声称修复或通过时，用 `verification-before-completion` 对照本次实际运行的命令、结果和覆盖范围。
+1. **精确字面、报错信息、配置键、文件名或正则**：优先用 `rg` / 宿主原生搜索。
+2. **代码结构、符号定义、调用链与改动影响面**：项目根存在 `.codegraph/` 且工具可用时，优先用 `CodeGraph`（`codegraph_explore` / `codegraph` CLI）；图上缺动态边时回源码调用点核对。
+3. **概念/语义模糊发现，或跨 Markdown 文档与代码混合检索**：存在 `.zvec-grep/` 且工具可用时，优先用 `zvec-grep`（`zg`）。
+4. **硬边界**：未获用户明确要求，不擅自初始化或重建索引；首个工具已返回足够原文即停，不重复检索；无索引直接走原生搜索、Git 与局部读源码。
 
-选择某个入口不会自动授予写入、外部委派或发布权限。保留用户指定的工具、工作范围和停止点。若用户已经点名了上游 Skill，直接从那里开始。
+## 3. 跨套件冲突仲裁
+
+1. **`oil-plan` vs `test-driven-development`**：用户要求测试先行或模块约定 TDD 时，允许对当前单个测试文件高频跑红绿循环；全量测试与重型构建仍服从 `oil-plan` 的合并门禁。
+2. **`oil-bug-fix` vs `systematic-debugging`**：默认走 `oil-bug-fix`；仅当连续 2 轮定位假设被证伪、涉及并发/状态污染/偶发故障或用户点名时，才转交 `systematic-debugging`，并**直接继承已有复现用例与已排除假设，禁止从零重扫**。
+3. **`grilling` vs `oil-plan`**：需求边界或架构方向未定，先 `grilling` 收敛再进 `oil-plan`；需求清晰的小改动直接跳 `oil-plan`（或直改），不额外追问。
+4. **Matt 架构设计 → Oil 交付闭环**：`improve-codebase-architecture`（出候选）→ 用户选定 → `codebase-design` + `grilling`（定接口/接缝）→ 按需 `domain-modeling`（写术语/ADR）→ **动代码前交回 `oil-plan` 锁范围，改完走 `oil-code-review` 审 diff**。
+
+## 4. 阶段停止点与权限边界
+
+- **只读即停**：摸底、外部调研、架构诊断、治理盘点完成后直接停下汇报，不顺手改代码。
+- **方案确认门禁**：跨模块 `oil-plan` 方案或 `grilling` 关键取舍未获用户确认前，禁止开始写业务代码。
+- **交付实跑验证**：任何声称“已修复 / 已完成 / 测试通过”前，必须通过 `verification-before-completion` 对照本次实际运行的命令输出与覆盖范围。
+- 选择入口不自动授予写入、外部委派或发布权限；用户已点名具体子 Skill 时直接从该处开始。
+
+## 5. 典型多阶段串联路径
+
+- **陌生仓库摸底 / 定期体检**：`oil-explore`（优先 `CodeGraph`）→ 仅查结构到此结束；评估模块重构再转 `improve-codebase-architecture`
+- **需求模糊的跨模块功能**：`oil-explore` → `grilling` → `oil-plan` → 实现（按需 `test-driven-development`）→ `oil-code-review` → `verification-before-completion`
+- **疑难 / 偶发缺陷**：`oil-bug-fix` → 若 2 轮假设失败转 `systematic-debugging`（继承已有证据）→ `verification-before-completion`
+- **技术选型 + 第二意见**：`oil-research` → `oil-delegate`（显式只读评审）
