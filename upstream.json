@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "upstreams": [
+    {
+      "id": "oil-dev-skills",
+      "repo": "oil-oil/oil-dev-skills",
+      "branch": "main",
+      "license": "MIT",
+      "author": "oil-oil",
+      "commit": "20b8f827f79a710e6fee6b4fe240673e3d01da66",
+      "synced_at": "2026-12-02T12:07:06Z",
+      "skills": [
+        {
+          "name": "oil-explore",
+          "source_path": "skills/oil-explore"
+        },
+        {
+          "name": "oil-research",
+          "source_path": "skills/oil-research"
+        },
+        {
+          "name": "oil-plan",
+          "source_path": "skills/oil-plan"
+        },
+        {
+          "name": "oil-delegate",
+          "source_path": "skills/oil-delegate"
+        },
+        {
+          "name": "oil-code-review",
+          "source_path": "skills/oil-code-review"
+        },
+        {
+          "name": "oil-bug-fix",
+          "source_path": "skills/oil-bug-fix"
+        },
+        {
+          "name": "oil-govern",
+          "source_path": "skills/oil-govern"
+        }
+      ]
+    },
+    {
+      "id": "mattpocock-skills",
+      "repo": "mattpocock/skills",
+      "branch": "main",
+      "license": "MIT",
+      "author": "Matt Pocock",
+      "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+      "synced_at": "2026-12-02T12:07:06Z",
+      "skills": [
+        {
+          "name": "improve-codebase-architecture",
+          "source_path": "skills/engineering/improve-codebase-architecture"
+        },
+        {
+          "name": "codebase-design",
+          "source_path": "skills/engineering/codebase-design"
+        },
+        {
+          "name": "domain-modeling",
+          "source_path": "skills/engineering/domain-modeling"
+        },
+        {
+          "name": "grilling",
+          "source_path": "skills/productivity/grilling"
+        }
+      ]
+    },
+    {
+      "id": "superpowers",
+      "repo": "obra/superpowers",
+      "branch": "main",
+      "license": "MIT",
+      "author": "Jesse Vincent & Superpowers contributors",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "synced_at": "2026-12-02T12:07:06Z",
+      "skills": [
+        {
+          "name": "systematic-debugging",
+          "source_path": "skills/systematic-debugging"
+        },
+        {
+          "name": "test-driven-development",
+          "source_path": "skills/test-driven-development"
+        },
+        {
+          "name": "verification-before-completion",
+          "source_path": "skills/verification-before-completion"
+        }
+      ]
+    }
+  ]
+}
