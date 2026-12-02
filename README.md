@@ -60,21 +60,44 @@ npx skills add Zhong0118/moclab-dev-skills -g --skill moclab-dev --skill oil-gov
 
 三个上游仓库各自只解决开发里的某一段，混装全套极易出现同名触发词抢路由。本合集做了减法，并由 `moclab-dev` 固定了四条衔接规则：
 
-```text
-[摸底 / 调研]     oil-explore (本地) · oil-research (仓外)
-                         │
-                         ▼
-[想清设计]         grilling (收敛需求) · improve-codebase-architecture → codebase-design / domain-modeling
-                         │   ◀── 方案 / 选型确认门禁（未同意不写业务代码）
-                         ▼
-[规划与执行]       oil-plan (按规模分级) ── 按需配合 test-driven-development (单测红绿循环)
-                         │               ── 跨 CLI 协作走 oil-delegate
-                         ▼
-[质量与交付]       oil-code-review (脚本拦越界/大文件) → verification-before-completion (实跑命令拿证据)
-                         │
-[排错支线]         oil-bug-fix ── 连续 2 轮未定位/偶发故障升级 ──▶ systematic-debugging (继承已有假设)
-[阶段治理]         oil-govern (大文件、文档新鲜度、快慢测分层、分支与 worktree 看板)
+```mermaid
+%%{init: {'flowchart': {'nodeSpacing': 20, 'rankSpacing': 28, 'padding': 10}, 'themeVariables': {'fontSize': '16px'}}}%%
+flowchart TD
+    Entry(["`**moclab-dev** 总入口`"]):::entry
+
+    Explore["`**oil-explore** · 摸底\n**oil-research** · 选型`"]:::oil
+    Arch["`**improve-codebase-architecture**\n架构诊断`"]:::matt
+    Bug["`**oil-bug-fix**\n复现排错`"]:::oil
+
+    Grill["`**grilling**\n方案追问`"]:::matt
+    Design["`**codebase-design**\n**domain-modeling**`"]:::matt
+    SysDebug["`**systematic-debugging**\n系统调试`"]:::sp
+
+    Plan["`**oil-plan**\n分级规划`"]:::oil
+    TDD["`**test-driven-development**\n局部 TDD`"]:::sp
+    Delegate["`**oil-delegate**\n跨 CLI 派单`"]:::oil
+
+    Review["`**oil-code-review**\n脚本审 diff`"]:::oil
+    Verify["`**verification-before-completion**\n实跑验证`"]:::sp
+    Govern["`**oil-govern**\n里程碑治理`"]:::oil
+
+    Entry --> Explore & Arch & Bug
+    Explore --> Grill
+    Arch --> Design --> Grill
+    Grill -->|"确认方案"| Plan
+    Plan -.->|"按需"| TDD & Delegate
+    Plan --> Review --> Verify
+    Bug -->|"2 轮未定位"| SysDebug
+    Bug & SysDebug --> Verify
+    Verify -.->|"阶段收尾"| Govern
+
+    classDef entry fill:#1D4ED8,stroke:#1E40AF,color:#FFFFFF,stroke-width:2px
+    classDef oil fill:#EFF6FF,stroke:#2563EB,color:#0F172A,stroke-width:1.5px
+    classDef matt fill:#FEF3C7,stroke:#D97706,color:#1C1917,stroke-width:1.5px
+    classDef sp fill:#ECFDF5,stroke:#059669,color:#064E3B,stroke-width:1.5px
 ```
+
+> 图例配色按来源区分：**深蓝** `moclab-dev` 总入口 · **浅蓝** Oil Dev 主流程与治理 · **暖黄** Matt Pocock 设计与架构 · **浅绿** Superpowers 交付与排错纪律。
 
 四条核心仲裁规则：
 1. **规划控频 vs TDD 红绿循环**：写核心逻辑开启 `test-driven-development` 时，允许对单个测试文件高频跑红绿循环；全量测试套件和重型构建仍服从 `oil-plan` 的合并门禁，避免每改两行就跑一遍全量打包。
