@@ -63,7 +63,8 @@ npx skills add Zhong0118/moclab-dev-skills -g --skill moclab-dev --skill oil-gov
 ```mermaid
 %%{init: {'flowchart': {'nodeSpacing': 20, 'rankSpacing': 28, 'padding': 10}, 'themeVariables': {'fontSize': '16px'}}}%%
 flowchart TD
-    Entry(["`**moclab-dev** 总入口`"]):::entry
+    Entry(["`**moclab-dev**
+总入口`"]):::entry
 
     Explore["`**oil-explore** · 摸底 \n**oil-research** · 选型`"]:::oil
     Arch["`**improve-codebase-architecture** \n 架构诊断`"]:::matt
