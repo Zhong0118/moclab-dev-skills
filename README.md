@@ -66,21 +66,33 @@ flowchart TD
     Entry(["`**moclab-dev**
 总入口`"]):::entry
 
-    Explore["`**oil-explore** · 摸底 \n**oil-research** · 选型`"]:::oil
-    Arch["`**improve-codebase-architecture** \n 架构诊断`"]:::matt
-    Bug["`**oil-bug-fix**\n 复现排错`"]:::oil
+    Explore["`**oil-explore** · 摸底
+**oil-research** · 选型`"]:::oil
+    Arch["`**improve-codebase-architecture**
+架构诊断`"]:::matt
+    Bug["`**oil-bug-fix**
+复现排错`"]:::oil
 
-    Grill["`**grilling**\n方案追问`"]:::matt
-    Design["`**codebase-design**\n**domain-modeling**`"]:::matt
-    SysDebug["`**systematic-debugging**\n系统调试`"]:::sp
+    Grill["`**grilling**
+方案追问`"]:::matt
+    Design["`**codebase-design**
+**domain-modeling**`"]:::matt
+    SysDebug["`**systematic-debugging**
+系统调试`"]:::sp
 
-    Plan["`**oil-plan**\n分级规划`"]:::oil
-    TDD["`**test-driven-development**\n局部 TDD`"]:::sp
-    Delegate["`**oil-delegate**\n跨 CLI 派单`"]:::oil
+    Plan["`**oil-plan**
+分级规划`"]:::oil
+    TDD["`**test-driven-development**
+局部 TDD`"]:::sp
+    Delegate["`**oil-delegate**
+跨 CLI 派单`"]:::oil
 
-    Review["`**oil-code-review**\n脚本审 diff`"]:::oil
-    Verify["`**verification-before-completion**\n实跑验证`"]:::sp
-    Govern["`**oil-govern**\n里程碑治理`"]:::oil
+    Review["`**oil-code-review**
+脚本审 diff`"]:::oil
+    Verify["`**verification-before-completion**
+实跑验证`"]:::sp
+    Govern["`**oil-govern**
+里程碑治理`"]:::oil
 
     Entry --> Explore & Arch & Bug
     Explore --> Grill
