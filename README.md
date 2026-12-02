@@ -65,9 +65,9 @@ npx skills add Zhong0118/moclab-dev-skills -g --skill moclab-dev --skill oil-gov
 flowchart TD
     Entry(["`**moclab-dev** 总入口`"]):::entry
 
-    Explore["`**oil-explore** · 摸底\n**oil-research** · 选型`"]:::oil
-    Arch["`**improve-codebase-architecture**\n架构诊断`"]:::matt
-    Bug["`**oil-bug-fix**\n复现排错`"]:::oil
+    Explore["`**oil-explore** · 摸底 \n**oil-research** · 选型`"]:::oil
+    Arch["`**improve-codebase-architecture** \n 架构诊断`"]:::matt
+    Bug["`**oil-bug-fix**\n 复现排错`"]:::oil
 
     Grill["`**grilling**\n方案追问`"]:::matt
     Design["`**codebase-design**\n**domain-modeling**`"]:::matt
