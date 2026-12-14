@@ -8,7 +8,7 @@ Original copyright and license terms remain with their respective authors.
 - **Repository**: https://github.com/oil-oil/oil-dev-skills
 - **Author**: oil-oil
 - **License**: MIT
-- **Synced commit**: [`20b8f827f79a`](https://github.com/oil-oil/oil-dev-skills/tree/20b8f827f79a710e6fee6b4fe240673e3d01da66)
+- **Synced commit**: [`f27d042afea5`](https://github.com/oil-oil/oil-dev-skills/tree/f27d042afea561b67231034894e18c2b568d4b25)
 - **Included skills**: `oil-explore`, `oil-research`, `oil-plan`, `oil-delegate`, `oil-code-review`, `oil-bug-fix`, `oil-govern`
 
 ```text
@@ -40,7 +40,7 @@ SOFTWARE.
 - **Repository**: https://github.com/mattpocock/skills
 - **Author**: Matt Pocock
 - **License**: MIT
-- **Synced commit**: [`fe3b143d813e`](https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643)
+- **Synced commit**: [`665a2d04a818`](https://github.com/mattpocock/skills/tree/665a2d04a818b88e57e5f535f958794134857c25)
 - **Included skills**: `improve-codebase-architecture`, `codebase-design`, `domain-modeling`, `grilling`
 
 ```text
@@ -72,7 +72,7 @@ SOFTWARE.
 - **Repository**: https://github.com/obra/superpowers
 - **Author**: Jesse Vincent & Superpowers contributors
 - **License**: MIT
-- **Synced commit**: [`22f0b463e7a5`](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7)
+- **Synced commit**: [`522986dabe61`](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195)
 - **Included skills**: `systematic-debugging`, `test-driven-development`, `verification-before-completion`
 
 ```text

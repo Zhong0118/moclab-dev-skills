@@ -7,8 +7,8 @@
       "branch": "main",
       "license": "MIT",
       "author": "oil-oil",
-      "commit": "20b8f827f79a710e6fee6b4fe240673e3d01da66",
-      "synced_at": "2026-12-02T12:07:06Z",
+      "commit": "f27d042afea561b67231034894e18c2b568d4b25",
+      "synced_at": "2026-12-14T16:59:44Z",
       "skills": [
         {
           "name": "oil-explore",
@@ -46,8 +46,8 @@
       "branch": "main",
       "license": "MIT",
       "author": "Matt Pocock",
-      "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-      "synced_at": "2026-12-02T12:07:06Z",
+      "commit": "665a2d04a818b88e57e5f535f958794134857c25",
+      "synced_at": "2026-12-14T16:59:44Z",
       "skills": [
         {
           "name": "improve-codebase-architecture",
@@ -73,8 +73,8 @@
       "branch": "main",
       "license": "MIT",
       "author": "Jesse Vincent & Superpowers contributors",
-      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "synced_at": "2026-12-02T12:07:06Z",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "synced_at": "2026-12-14T16:59:44Z",
       "skills": [
         {
           "name": "systematic-debugging",
